@@ -1,0 +1,162 @@
+:root {
+  --paper: #fff4c7;
+  --ink: #4a3026;
+  --accent: #a9574f;
+  --shadow: rgba(85, 55, 25, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.35),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #ead99c, #f7e9b8);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.letter {
+  position: relative;
+  width: min(100%, 720px);
+  min-height: 760px;
+  padding: 3.5rem clamp(1.5rem, 6vw, 5rem);
+  overflow: hidden;
+  background:
+    linear-gradient(
+      rgba(255, 248, 211, 0.82),
+      rgba(255, 248, 211, 0.82)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 31px,
+      rgba(150, 111, 45, 0.1) 32px
+    );
+  background-color: var(--paper);
+  border: 1px solid rgba(151, 111, 48, 0.25);
+  box-shadow: 0 18px 45px var(--shadow);
+}
+
+.letter::before,
+.letter::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 1px solid rgba(169, 87, 79, 0.25);
+  border-radius: 50%;
+}
+
+.letter::before {
+  top: -45px;
+  left: -45px;
+}
+
+.letter::after {
+  right: -45px;
+  bottom: -45px;
+}
+
+header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: var(--accent);
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.date {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.letter-body {
+  width: 100%;
+}
+
+.greeting {
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+}
+
+.content {
+  font-size: 1.45rem;
+  line-height: 1.65;
+}
+
+.content p {
+  margin: 0 0 1.25rem;
+}
+
+.letter-footer {
+  margin-top: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.letter-photo {
+  width: clamp(96px, 22vw, 150px);
+  height: clamp(96px, 22vw, 150px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  flex-shrink: 0;
+  border: 3px solid rgba(169, 87, 79, 0.25);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.signature {
+  margin-left: auto;
+  color: var(--accent);
+  text-align: right;
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+}
+
+.signature span {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .letter {
+    min-height: auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .content {
+    font-size: 1.3rem;
+  }
+
+  .letter-footer {
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .signature {
+    font-size: 1.6rem;
+  }
+}
